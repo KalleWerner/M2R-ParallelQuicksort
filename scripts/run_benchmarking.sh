@@ -1,6 +1,6 @@
 OUTPUT_DIRECTORY=data/$(hostname)_$(date +%F)
 mkdir -p $OUTPUT_DIRECTORY
-OUTPUT_FILE=$OUTPUT_DIRECTORY/measurements_$(date +%R).txt
+OUTPUT_FILE=$OUTPUT_DIRECTORY/measurements_$(date +%R:%S).txt
 echo $OUTPUT_FILE
 
 touch $OUTPUT_FILE
