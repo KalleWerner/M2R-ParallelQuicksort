@@ -1,0 +1,29 @@
+---
+title: "Parallel Quicksort Comparison"
+author: "Abdel, Alice, Karl"
+date: "2026-11-30"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Load packages and set working directory
+```{r libraries}
+library(ggplot2)
+setwd("/home/karl/Uni_Grenoble/SMPE/M2R-ParallelQuicksort") # set this to your working directory
+```
+
+## Execute the C script to obtain the data
+```{r}
+file_raw_path <- system2("./scripts/run_benchmarking.sh", stdout = TRUE)
+```
+
+## Call the Perl script to convert the newly generated file to long format csv
+```{r}
+file_long_format_path <- file.path(dirname(file_raw_path), gsub(".txt", "_long_format.csv", basename(file_raw_path)))
+command <- paste("scripts/csv_quicksort_extractor.pl", file_raw_path, ">", file_long_format_path)
+system2("perl", command)
+```
+
