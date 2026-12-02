@@ -1,0 +1,53 @@
+---
+title: "Parallel Quicksort Comparison"
+author: "Abdel, Alice, Karl"
+date: "2026-11-30"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Load packages and set working directory
+```{r libraries}
+library(ggplot2)
+setwd("/home/karl/Uni_Grenoble/SMPE/M2R-ParallelQuicksort") # set this to your working directory
+```
+
+Build and then execute the C script to obtain the data
+```{r, echo=FALSE}
+system("make -B -C src")
+file_o0_raw_path <- system2("./scripts/run_benchmarking.sh", stdout = TRUE)
+```
+
+Call the Perl script to convert the newly generated file to long format csv
+```{r}
+file_o0_long_format_path <- file.path(dirname(file_o0_raw_path), gsub(".txt", "_o0_long_format.csv", basename(file_o0_raw_path)))
+command <- paste("scripts/csv_quicksort_extractor.pl", file_o0_raw_path, ">", file_o0_long_format_path)
+system2("perl", command)
+```
+
+Read the csv file and make a ggplot
+```{r}
+df_o0 <- read.csv(file_o0_long_format_path, header=T, stringsAsFactors = T)
+ggplot(df_o0, aes(x = Size, y = Time, color = Type)) +
+  geom_point() +
+  geom_line(stat = "summary", fun = mean) +
+  theme_minimal()
+```
+As suggested by Abdel, let's see what happens when we compile with a higher optimization level
+```{r}
+system("make -B -C src 'CFLAGS=$(WARNINGS) -pthread -lrt -std=c99 -O2'")
+file_o2_raw_path <- system2("./scripts/run_benchmarking.sh", stdout = TRUE)
+
+file_o2_long_format_path <- file.path(dirname(file_o2_raw_path), gsub(".txt", "_o2_long_format.csv", basename(file_o2_raw_path)))
+command <- paste("scripts/csv_quicksort_extractor.pl", file_o2_raw_path, ">", file_o2_long_format_path)
+system2("perl", command)
+
+df_o2 <- read.csv(file_o2_long_format_path, header=T, stringsAsFactors = T)
+ggplot(df_o2, aes(x = Size, y = Time, color = Type)) +
+  geom_point() +
+  geom_line(stat = "summary", fun = mean) +
+  theme_minimal()
+```
