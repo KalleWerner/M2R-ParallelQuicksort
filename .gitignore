@@ -38,7 +38,3 @@ src/parallelQuicksort
 
 # R
 .Rhistory
-
-# files in data/ (but keep the folder)
-data/
-!data/.gitkeep
