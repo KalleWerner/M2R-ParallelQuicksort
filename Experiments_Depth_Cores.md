@@ -1,69 +1,110 @@
 # Next experiments: thread depth and number of cores
 
-Two experiments. Each one changes **one thing** and measures the sorting times:
+Two experiments. Each one changes **one thing** and keeps everything else the same.
+We only use what is already in the project: `make`, `scripts/run_benchmarking.sh` and
+`scripts/csv_quicksort_extractor.pl`.
 
-1. **Thread depth**: how many times the parallel sort splits its work between threads (0 to 10).
-2. **Number of cores**: how many CPUs the program may use (1, 2, 4, 8).
-
-Each experiment takes a few minutes and creates **one CSV file** for the statistical analysis.
+1. **Thread depth**: how many times the parallel sort splits its work between threads.
+2. **Number of cores**: how many CPUs the program may use.
 
 ## Before you start
 
 - Plug the laptop into power and close the other programs (browser, etc.).
-- Don't use the computer while an experiment runs.
+- Don't use the computer while the benchmark runs.
 - Open a terminal in the project folder:
   ```bash
   cd M2R-ParallelQuicksort
   ```
 
+Reminder: `scripts/run_benchmarking.sh` saves its results in a new file
+`data/<your-machine>_<today>/measurements_<time>.txt`. Tip: when typing a file name, press
+**Tab** to complete it.
+
+---
+
 ## Experiment 1: thread depth
 
-Copy and paste this whole block into the terminal, then wait until the prompt comes back:
+The depth is set in `src/parallelQuicksort.c`, line 22:
 
-```bash
-OUT=data/$(hostname)_$(date +%F); mkdir -p $OUT; lscpu > $OUT/machine_info.txt
-echo "Depth,Size,Type,Time" > $OUT/thread_depth.csv
-for depth in 0 1 2 3 4 6 8 10; do
-  echo "Depth $depth ..."
-  sed -i "s/^#define THREAD_LEVEL .*/#define THREAD_LEVEL $depth/" src/parallelQuicksort.c
-  make -B -C src > /dev/null
-  for rep in $(seq 1 10); do
-    for size in 10000 100000 1000000; do
-      ./src/parallelQuicksort $size | awk -v d=$depth -v s=$size '/took/ {print d "," s "," $1 "," $4}' >> $OUT/thread_depth.csv
-    done
-  done
-done
-git checkout src/parallelQuicksort.c
+```c
+#define THREAD_LEVEL 10
 ```
 
-What it does: for each depth, it sets the depth in the code, recompiles, and sorts arrays of
-10 000, 100 000 and 1 000 000 numbers 10 times each. The last line puts the code back as it was.
+Do the following steps **once for each depth: 0, 1, 2, 3, 4, 6, 8, 10**.
 
-Result: `data/<your-machine>_<date>/thread_depth.csv`
+**1.** Open `src/parallelQuicksort.c` in a text editor, change the number on line 22 to the
+depth you're testing, and save.
+
+**2.** Compile and run the benchmark:
+
+```bash
+make -B -C src
+bash scripts/run_benchmarking.sh
+```
+
+**3.** Rename the new result file so you know which depth it is (example for depth 0):
+
+```bash
+mv data/<your-machine>_<today>/measurements_<time>.txt data/<your-machine>_<today>/depth_0.txt
+```
+
+Checklist:
+
+| Depth | Done |
+|---:|:---:|
+| 0 | ☐ |
+| 1 | ☐ |
+| 2 | ☐ |
+| 3 | ☐ |
+| 4 | ☐ |
+| 6 | ☐ |
+| 8 | ☐ |
+| 10 | ☐ |
+
+**At the end, put line 22 back to `#define THREAD_LEVEL 10` and save.**
+
+---
 
 ## Experiment 2: number of cores
 
-Copy and paste this whole block:
+The program is not changed. We only limit the CPUs it can use with `taskset`.
+
+**1.** Compile the original program (line 22 must be back at 10):
 
 ```bash
-OUT=data/$(hostname)_$(date +%F); mkdir -p $OUT
-make -B -C src > /dev/null
-echo "Cores,Size,Type,Time" > $OUT/cores.csv
-for cores in 1 2 4 8; do
-  if [ $cores -gt $(nproc) ]; then continue; fi
-  echo "Cores $cores ..."
-  for rep in $(seq 1 10); do
-    for size in 10000 100000 1000000; do
-      taskset -c 0-$((cores - 1)) ./src/parallelQuicksort $size | awk -v c=$cores -v s=$size '/took/ {print c "," s "," $1 "," $4}' >> $OUT/cores.csv
-    done
-  done
-done
+make -B -C src
 ```
 
-What it does: it runs the original program while `taskset` lets it use only 1, then 2, 4 and
-8 CPUs. If your laptop has fewer than 8 CPUs, the larger values are skipped automatically.
+**2.** Check how many CPUs your laptop has:
 
-Result: `data/<your-machine>_<date>/cores.csv`
+```bash
+nproc
+```
+
+**3.** Run the benchmark with 1 CPU, then 2, then 4, then 8. Skip the ones bigger than the
+`nproc` number. Rename the file after **each** run, as in Experiment 1.
+
+| CPUs | Command | Rename the file to |
+|---:|---|---|
+| 1 | `taskset -c 0 bash scripts/run_benchmarking.sh` | `cores_1.txt` |
+| 2 | `taskset -c 0-1 bash scripts/run_benchmarking.sh` | `cores_2.txt` |
+| 4 | `taskset -c 0-3 bash scripts/run_benchmarking.sh` | `cores_4.txt` |
+| 8 | `taskset -c 0-7 bash scripts/run_benchmarking.sh` | `cores_8.txt` |
+
+`taskset -c 0-3` means "only use CPUs number 0, 1, 2 and 3".
+
+---
+
+## Convert the results to CSV
+
+For **each** `.txt` file you created, use the project's extractor (example for `depth_0`):
+
+```bash
+perl scripts/csv_quicksort_extractor.pl < data/<your-machine>_<today>/depth_0.txt > data/<your-machine>_<today>/depth_0.csv
+```
+
+Each CSV has the columns `Size, Type, Time` (same format as our previous experiments).
+The depth or number of CPUs is in the file name.
 
 ## Send the results
 
@@ -73,16 +114,7 @@ git commit -m "Thread depth and cores experiments"
 git push
 ```
 
-## What is in the CSV files
-
-One line per measurement:
-
-| Column | Meaning |
-|---|---|
-| `Depth` or `Cores` | the value we changed |
-| `Size` | number of elements sorted |
-| `Type` | `Sequential`, `Parallel` or `Built-in` (the C library's sort) |
-| `Time` | time in seconds |
+## What to look at
 
 `Parallel` is the one we study. `Sequential` and `Built-in` use only one thread, so their times
-should not change much with depth or cores. If they do, the computer was busy, so redo the run.
+should not change much with depth or cores. If they do, the computer was busy, so redo that run.
