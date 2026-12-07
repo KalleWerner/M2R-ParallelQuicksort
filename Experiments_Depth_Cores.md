@@ -1,15 +1,12 @@
 # Next experiments: thread depth and number of cores
 
-Two experiments. Each one changes **one thing** and keeps everything else the same.
-We only use what is already in the project: `make`, `scripts/run_benchmarking.sh` and
-`scripts/csv_quicksort_extractor.pl`.
 
 1. **Thread depth**: how many times the parallel sort splits its work between threads.
 2. **Number of cores**: how many CPUs the program may use.
 
 ## Before you start
 
-- Plug the laptop into power and close the other programs (browser, etc.).
+- Close the other programs (browser, etc.).
 - Don't use the computer while the benchmark runs.
 - Open a terminal in the project folder:
   ```bash
@@ -17,9 +14,7 @@ We only use what is already in the project: `make`, `scripts/run_benchmarking.sh
   ```
 
 Reminder: `scripts/run_benchmarking.sh` saves its results in a new file
-`data/<your-machine>_<today>/measurements_<time>.txt`. Tip: when typing a file name, press
-**Tab** to complete it.
-
+`data/<your-machine>_<today>/measurements_<time>.txt`.
 ---
 
 ## Experiment 1: thread depth
