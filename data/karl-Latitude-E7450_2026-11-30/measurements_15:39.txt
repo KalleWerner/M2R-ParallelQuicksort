@@ -1,0 +1,300 @@
+Size: 100
+Sequential quicksort took: 0.000006 sec.
+Parallel quicksort took: 0.006111 sec.
+Built-in quicksort took: 0.000007 sec.
+Size: 100
+Sequential quicksort took: 0.000007 sec.
+Parallel quicksort took: 0.008277 sec.
+Built-in quicksort took: 0.000008 sec.
+Size: 100
+Sequential quicksort took: 0.000007 sec.
+Parallel quicksort took: 0.006858 sec.
+Built-in quicksort took: 0.000019 sec.
+Size: 100
+Sequential quicksort took: 0.000007 sec.
+Parallel quicksort took: 0.007312 sec.
+Built-in quicksort took: 0.000008 sec.
+Size: 100
+Sequential quicksort took: 0.000006 sec.
+Parallel quicksort took: 0.006262 sec.
+Built-in quicksort took: 0.000008 sec.
+Size: 200
+Sequential quicksort took: 0.000012 sec.
+Parallel quicksort took: 0.011800 sec.
+Built-in quicksort took: 0.000020 sec.
+Size: 200
+Sequential quicksort took: 0.000014 sec.
+Parallel quicksort took: 0.019407 sec.
+Built-in quicksort took: 0.000016 sec.
+Size: 200
+Sequential quicksort took: 0.000011 sec.
+Parallel quicksort took: 0.013041 sec.
+Built-in quicksort took: 0.000021 sec.
+Size: 200
+Sequential quicksort took: 0.000012 sec.
+Parallel quicksort took: 0.011848 sec.
+Built-in quicksort took: 0.000019 sec.
+Size: 200
+Sequential quicksort took: 0.000014 sec.
+Parallel quicksort took: 0.012379 sec.
+Built-in quicksort took: 0.000015 sec.
+Size: 500
+Sequential quicksort took: 0.000035 sec.
+Parallel quicksort took: 0.012739 sec.
+Built-in quicksort took: 0.000045 sec.
+Size: 500
+Sequential quicksort took: 0.000039 sec.
+Parallel quicksort took: 0.013976 sec.
+Built-in quicksort took: 0.000046 sec.
+Size: 500
+Sequential quicksort took: 0.000033 sec.
+Parallel quicksort took: 0.020883 sec.
+Built-in quicksort took: 0.000046 sec.
+Size: 500
+Sequential quicksort took: 0.000033 sec.
+Parallel quicksort took: 0.026032 sec.
+Built-in quicksort took: 0.000067 sec.
+Size: 500
+Sequential quicksort took: 0.000031 sec.
+Parallel quicksort took: 0.036052 sec.
+Built-in quicksort took: 0.000059 sec.
+Size: 1000
+Sequential quicksort took: 0.000082 sec.
+Parallel quicksort took: 0.021111 sec.
+Built-in quicksort took: 0.000109 sec.
+Size: 1000
+Sequential quicksort took: 0.000075 sec.
+Parallel quicksort took: 0.019421 sec.
+Built-in quicksort took: 0.000095 sec.
+Size: 1000
+Sequential quicksort took: 0.000077 sec.
+Parallel quicksort took: 0.017738 sec.
+Built-in quicksort took: 0.000095 sec.
+Size: 1000
+Sequential quicksort took: 0.000068 sec.
+Parallel quicksort took: 0.022432 sec.
+Built-in quicksort took: 0.000094 sec.
+Size: 1000
+Sequential quicksort took: 0.000069 sec.
+Parallel quicksort took: 0.019336 sec.
+Built-in quicksort took: 0.000095 sec.
+Size: 2000
+Sequential quicksort took: 0.000138 sec.
+Parallel quicksort took: 0.051520 sec.
+Built-in quicksort took: 0.000194 sec.
+Size: 2000
+Sequential quicksort took: 0.000143 sec.
+Parallel quicksort took: 0.049608 sec.
+Built-in quicksort took: 0.000277 sec.
+Size: 2000
+Sequential quicksort took: 0.000433 sec.
+Parallel quicksort took: 0.042990 sec.
+Built-in quicksort took: 0.000192 sec.
+Size: 2000
+Sequential quicksort took: 0.000167 sec.
+Parallel quicksort took: 0.038454 sec.
+Built-in quicksort took: 0.000192 sec.
+Size: 2000
+Sequential quicksort took: 0.000143 sec.
+Parallel quicksort took: 0.047552 sec.
+Built-in quicksort took: 0.000356 sec.
+Size: 5000
+Sequential quicksort took: 0.000406 sec.
+Parallel quicksort took: 0.038926 sec.
+Built-in quicksort took: 0.001198 sec.
+Size: 5000
+Sequential quicksort took: 0.000439 sec.
+Parallel quicksort took: 0.043696 sec.
+Built-in quicksort took: 0.000588 sec.
+Size: 5000
+Sequential quicksort took: 0.000388 sec.
+Parallel quicksort took: 0.038805 sec.
+Built-in quicksort took: 0.000561 sec.
+Size: 5000
+Sequential quicksort took: 0.000388 sec.
+Parallel quicksort took: 0.054457 sec.
+Built-in quicksort took: 0.000539 sec.
+Size: 5000
+Sequential quicksort took: 0.000461 sec.
+Parallel quicksort took: 0.059808 sec.
+Built-in quicksort took: 0.000578 sec.
+Size: 10000
+Sequential quicksort took: 0.000777 sec.
+Parallel quicksort took: 0.079421 sec.
+Built-in quicksort took: 0.001294 sec.
+Size: 10000
+Sequential quicksort took: 0.000807 sec.
+Parallel quicksort took: 0.112691 sec.
+Built-in quicksort took: 0.001181 sec.
+Size: 10000
+Sequential quicksort took: 0.000898 sec.
+Parallel quicksort took: 0.064114 sec.
+Built-in quicksort took: 0.001160 sec.
+Size: 10000
+Sequential quicksort took: 0.000927 sec.
+Parallel quicksort took: 0.061659 sec.
+Built-in quicksort took: 0.001164 sec.
+Size: 10000
+Sequential quicksort took: 0.000900 sec.
+Parallel quicksort took: 0.052761 sec.
+Built-in quicksort took: 0.001168 sec.
+Size: 20000
+Sequential quicksort took: 0.001673 sec.
+Parallel quicksort took: 0.054714 sec.
+Built-in quicksort took: 0.002616 sec.
+Size: 20000
+Sequential quicksort took: 0.001933 sec.
+Parallel quicksort took: 0.051562 sec.
+Built-in quicksort took: 0.003139 sec.
+Size: 20000
+Sequential quicksort took: 0.001850 sec.
+Parallel quicksort took: 0.060795 sec.
+Built-in quicksort took: 0.002605 sec.
+Size: 20000
+Sequential quicksort took: 0.001703 sec.
+Parallel quicksort took: 0.054727 sec.
+Built-in quicksort took: 0.002656 sec.
+Size: 20000
+Sequential quicksort took: 0.001862 sec.
+Parallel quicksort took: 0.050379 sec.
+Built-in quicksort took: 0.002523 sec.
+Size: 50000
+Sequential quicksort took: 0.004574 sec.
+Parallel quicksort took: 0.073901 sec.
+Built-in quicksort took: 0.006718 sec.
+Size: 50000
+Sequential quicksort took: 0.004681 sec.
+Parallel quicksort took: 0.069631 sec.
+Built-in quicksort took: 0.006886 sec.
+Size: 50000
+Sequential quicksort took: 0.004642 sec.
+Parallel quicksort took: 0.074686 sec.
+Built-in quicksort took: 0.006966 sec.
+Size: 50000
+Sequential quicksort took: 0.004882 sec.
+Parallel quicksort took: 0.082782 sec.
+Built-in quicksort took: 0.006888 sec.
+Size: 50000
+Sequential quicksort took: 0.004550 sec.
+Parallel quicksort took: 0.069670 sec.
+Built-in quicksort took: 0.007322 sec.
+Size: 100000
+Sequential quicksort took: 0.009856 sec.
+Parallel quicksort took: 0.071260 sec.
+Built-in quicksort took: 0.014339 sec.
+Size: 100000
+Sequential quicksort took: 0.009713 sec.
+Parallel quicksort took: 0.065848 sec.
+Built-in quicksort took: 0.015105 sec.
+Size: 100000
+Sequential quicksort took: 0.009927 sec.
+Parallel quicksort took: 0.086109 sec.
+Built-in quicksort took: 0.015435 sec.
+Size: 100000
+Sequential quicksort took: 0.009942 sec.
+Parallel quicksort took: 0.095668 sec.
+Built-in quicksort took: 0.014658 sec.
+Size: 100000
+Sequential quicksort took: 0.010146 sec.
+Parallel quicksort took: 0.095795 sec.
+Built-in quicksort took: 0.018898 sec.
+Size: 200000
+Sequential quicksort took: 0.020225 sec.
+Parallel quicksort took: 0.099013 sec.
+Built-in quicksort took: 0.033728 sec.
+Size: 200000
+Sequential quicksort took: 0.021990 sec.
+Parallel quicksort took: 0.097482 sec.
+Built-in quicksort took: 0.030371 sec.
+Size: 200000
+Sequential quicksort took: 0.020074 sec.
+Parallel quicksort took: 0.084644 sec.
+Built-in quicksort took: 0.030586 sec.
+Size: 200000
+Sequential quicksort took: 0.020040 sec.
+Parallel quicksort took: 0.082947 sec.
+Built-in quicksort took: 0.037689 sec.
+Size: 200000
+Sequential quicksort took: 0.020508 sec.
+Parallel quicksort took: 0.102062 sec.
+Built-in quicksort took: 0.029565 sec.
+Size: 400000
+Sequential quicksort took: 0.046477 sec.
+Parallel quicksort took: 0.142809 sec.
+Built-in quicksort took: 0.070007 sec.
+Size: 400000
+Sequential quicksort took: 0.041292 sec.
+Parallel quicksort took: 0.104057 sec.
+Built-in quicksort took: 0.062004 sec.
+Size: 400000
+Sequential quicksort took: 0.041457 sec.
+Parallel quicksort took: 0.106259 sec.
+Built-in quicksort took: 0.063282 sec.
+Size: 400000
+Sequential quicksort took: 0.042004 sec.
+Parallel quicksort took: 0.109633 sec.
+Built-in quicksort took: 0.061430 sec.
+Size: 400000
+Sequential quicksort took: 0.043736 sec.
+Parallel quicksort took: 0.128064 sec.
+Built-in quicksort took: 0.063140 sec.
+Size: 600000
+Sequential quicksort took: 0.068845 sec.
+Parallel quicksort took: 0.139271 sec.
+Built-in quicksort took: 0.096946 sec.
+Size: 600000
+Sequential quicksort took: 0.063819 sec.
+Parallel quicksort took: 0.125385 sec.
+Built-in quicksort took: 0.096654 sec.
+Size: 600000
+Sequential quicksort took: 0.073018 sec.
+Parallel quicksort took: 0.117005 sec.
+Built-in quicksort took: 0.097748 sec.
+Size: 600000
+Sequential quicksort took: 0.092310 sec.
+Parallel quicksort took: 0.122380 sec.
+Built-in quicksort took: 0.095865 sec.
+Size: 600000
+Sequential quicksort took: 0.064108 sec.
+Parallel quicksort took: 0.136010 sec.
+Built-in quicksort took: 0.096375 sec.
+Size: 800000
+Sequential quicksort took: 0.086995 sec.
+Parallel quicksort took: 0.161554 sec.
+Built-in quicksort took: 0.136576 sec.
+Size: 800000
+Sequential quicksort took: 0.087227 sec.
+Parallel quicksort took: 0.150173 sec.
+Built-in quicksort took: 0.129928 sec.
+Size: 800000
+Sequential quicksort took: 0.087554 sec.
+Parallel quicksort took: 0.142477 sec.
+Built-in quicksort took: 0.131529 sec.
+Size: 800000
+Sequential quicksort took: 0.089744 sec.
+Parallel quicksort took: 0.151415 sec.
+Built-in quicksort took: 0.130838 sec.
+Size: 800000
+Sequential quicksort took: 0.086788 sec.
+Parallel quicksort took: 0.156315 sec.
+Built-in quicksort took: 0.131366 sec.
+Size: 1000000
+Sequential quicksort took: 0.112595 sec.
+Parallel quicksort took: 0.177161 sec.
+Built-in quicksort took: 0.175481 sec.
+Size: 1000000
+Sequential quicksort took: 0.111480 sec.
+Parallel quicksort took: 0.184964 sec.
+Built-in quicksort took: 0.166738 sec.
+Size: 1000000
+Sequential quicksort took: 0.112426 sec.
+Parallel quicksort took: 0.169340 sec.
+Built-in quicksort took: 0.170272 sec.
+Size: 1000000
+Sequential quicksort took: 0.111750 sec.
+Parallel quicksort took: 0.177384 sec.
+Built-in quicksort took: 0.163677 sec.
+Size: 1000000
+Sequential quicksort took: 0.111321 sec.
+Parallel quicksort took: 0.182232 sec.
+Built-in quicksort took: 0.175022 sec.
