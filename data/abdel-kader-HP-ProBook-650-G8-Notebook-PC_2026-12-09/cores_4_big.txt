@@ -1,0 +1,60 @@
+Size: 1000000
+Sequential quicksort took: 0.154308 sec.
+Parallel quicksort took: 0.129247 sec.
+Built-in quicksort took: 0.126732 sec.
+Size: 1000000
+Sequential quicksort took: 0.155217 sec.
+Parallel quicksort took: 0.129724 sec.
+Built-in quicksort took: 0.128686 sec.
+Size: 1000000
+Sequential quicksort took: 0.167781 sec.
+Parallel quicksort took: 0.122592 sec.
+Built-in quicksort took: 0.129147 sec.
+Size: 1000000
+Sequential quicksort took: 0.159474 sec.
+Parallel quicksort took: 0.126165 sec.
+Built-in quicksort took: 0.128619 sec.
+Size: 1000000
+Sequential quicksort took: 0.155319 sec.
+Parallel quicksort took: 0.123810 sec.
+Built-in quicksort took: 0.129648 sec.
+Size: 2000000
+Sequential quicksort took: 0.322249 sec.
+Parallel quicksort took: 0.248655 sec.
+Built-in quicksort took: 0.270210 sec.
+Size: 2000000
+Sequential quicksort took: 0.329063 sec.
+Parallel quicksort took: 0.244006 sec.
+Built-in quicksort took: 0.268524 sec.
+Size: 2000000
+Sequential quicksort took: 0.331691 sec.
+Parallel quicksort took: 0.258802 sec.
+Built-in quicksort took: 0.273504 sec.
+Size: 2000000
+Sequential quicksort took: 0.335431 sec.
+Parallel quicksort took: 0.243535 sec.
+Built-in quicksort took: 0.271978 sec.
+Size: 2000000
+Sequential quicksort took: 0.337182 sec.
+Parallel quicksort took: 0.237363 sec.
+Built-in quicksort took: 0.271512 sec.
+Size: 4000000
+Sequential quicksort took: 0.682736 sec.
+Parallel quicksort took: 0.485110 sec.
+Built-in quicksort took: 0.568131 sec.
+Size: 4000000
+Sequential quicksort took: 0.701280 sec.
+Parallel quicksort took: 0.484970 sec.
+Built-in quicksort took: 0.578040 sec.
+Size: 4000000
+Sequential quicksort took: 0.692582 sec.
+Parallel quicksort took: 0.490658 sec.
+Built-in quicksort took: 0.579805 sec.
+Size: 4000000
+Sequential quicksort took: 0.703814 sec.
+Parallel quicksort took: 0.486284 sec.
+Built-in quicksort took: 0.581763 sec.
+Size: 4000000
+Sequential quicksort took: 0.700459 sec.
+Parallel quicksort took: 0.475111 sec.
+Built-in quicksort took: 0.589696 sec.
