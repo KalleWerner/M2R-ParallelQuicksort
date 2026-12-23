@@ -133,7 +133,7 @@ Times are means in seconds. Speedup = mean Seq / mean Par.
 
 ### Experiment 1 - Array size (`-O0`)
 
-Data: `data/abdel-kader-HP-ProBook-650-G8-Notebook-PC_2026-11-12/array_size_O0.txt`
+Data: `data/E1_array_size/abdel/2026-11-12_O0_r01.txt`
 
 | Size | Seq | Par | Libc | Speedup |
 |---:|---:|---:|---:|---:|
@@ -155,7 +155,7 @@ Data: `data/abdel-kader-HP-ProBook-650-G8-Notebook-PC_2026-11-12/array_size_O0.t
 
 ### Experiment 2 - Compiler optimization (`-O2`)
 
-Data: `data/abdel-kader-HP-ProBook-650-G8-Notebook-PC_2026-11-12/optimization_level_O2.txt`
+Data: `data/E2_optimization/abdel/2026-11-12_O2_r01.txt`
 
 | Size | Seq | Par | Libc | Speedup |
 |---:|---:|---:|---:|---:|
@@ -183,7 +183,7 @@ To transform into a graph :
 First graph :
 
 ```R
-df <- read.csv("data/abdel-kader-HP-ProBook-650-G8-Notebook-PC_2026-11-12/array_size_O0.csv", header=T, stringsAsFactors=T)
+df <- read.csv("data/E1_array_size/abdel/2026-11-12_O0_r01.csv", header=T, stringsAsFactors=T)
 plot(df$Size, df$Time, main="Changing array size with O0" , col=c("red","blue","green")[df$Type])
 legend("topleft", legend=c("Sequential", "Parallel" , "Built in" ), 
        fill = c("blue", "green" ,"red")
@@ -192,7 +192,7 @@ legend("topleft", legend=c("Sequential", "Parallel" , "Built in" ),
 
 Second : 
 ```R
-df <- read.csv("data/abdel-kader-HP-ProBook-650-G8-Notebook-PC_2026-11-12/optimization_level_O2.csv", header=T, stringsAsFactors=T)
+df <- read.csv("data/E2_optimization/abdel/2026-11-12_O2_r01.csv", header=T, stringsAsFactors=T)
 plot(df$Size, df$Time, main="Changing array size with O2" , col=c("red","blue","green")[df$Type])
 legend("topleft", legend=c("Sequential", "Parallel" , "Built in" ), 
        fill = c("blue", "green" ,"red")

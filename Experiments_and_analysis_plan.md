@@ -11,11 +11,11 @@ parallel quicksort and libc `qsort` (built-in). The response variable is always 
 
 | # | Experiment | Variable studied (levels) | Fixed variables | Repetitions | Who / machine | Data |
 |---|---|---|---|---|---|---|
-| E1 | Array size (baseline) | Array size: 100, 200, 500, 1k, 2k, 5k, 10k, 20k, 50k, 100k, 200k, 400k, 600k, 800k, 1M | `-O0`, thread depth 10, all CPUs available, sizes run in increasing order | 5 per size | Abdel (HP ProBook, i7-1165G7, 4 cores / 8 threads), Karl (Dell Latitude E7450), Alice | `array_size_O0` (Abdel), `karl-Latitude-E7450_*` (Karl), `measurements_17:04` (Alice) |
-| E2 | Compiler optimization | Optimization level: `-O0` vs `-O2` (× the 15 sizes of E1) | Source code, thread depth 10, all CPUs, sizes, run order | 5 per size and level | Abdel, Karl, Alice | `optimization_level_O2` (Abdel), `*_o2_long_format.csv` (Karl), `measurements_17:11` (Alice) |
-| E3 | Thread depth | `THREAD_LEVEL`: 0, 1, 2, 3, 4, 6, 8, 10 (× the 15 sizes) | `-O0`, all CPUs, sizes, run order | 5 per size and depth | Abdel only | `depth_*` (branch `abdel-experiments`) |
-| E4 | Number of cores | CPUs allowed with `taskset`: 1, 2, 4, 8 (× the 15 sizes) | `-O0`, thread depth 10, sizes, run order | 5 per size and core count | Abdel only | `cores_N` (branch `abdel-experiments`) |
-| E5 | Number of cores, large inputs | CPUs: 1, 2, 4, 8 × size: 1M, 2M, 4M | `-O0`, thread depth 10 | 5 per combination | Abdel only | `cores_N_big` (branch `abdel-experiments`) |
+| E1 | Array size (baseline) | Array size: 100, 200, 500, 1k, 2k, 5k, 10k, 20k, 50k, 100k, 200k, 400k, 600k, 800k, 1M | `-O0`, thread depth 10, all CPUs available, sizes run in increasing order | 5 per size | Abdel (HP ProBook, i7-1165G7, 4 cores / 8 threads), Karl (Dell Latitude E7450), Alice | `data/E1_array_size/` (Abdel, Karl), `measurements_17:04` (Alice) |
+| E2 | Compiler optimization | Optimization level: `-O0` vs `-O2` (× the 15 sizes of E1) | Source code, thread depth 10, all CPUs, sizes, run order | 5 per size and level | Abdel, Karl, Alice | `data/E2_optimization/` (Abdel, Karl), `measurements_17:11` (Alice) |
+| E3 | Thread depth | `THREAD_LEVEL`: 0, 1, 2, 3, 4, 6, 8, 10 (× the 15 sizes) | `-O0`, all CPUs, sizes, run order | 5 per size and depth | Abdel only | `data/E3_thread_depth/` |
+| E4 | Number of cores | CPUs allowed with `taskset`: 1, 2, 4, 8 (× the 15 sizes) | `-O0`, thread depth 10, sizes, run order | 5 per size and core count | Abdel only | `data/E4_cores/` |
+| E5 | Number of cores, large inputs | CPUs: 1, 2, 4, 8 × size: 1M, 2M, 4M | `-O0`, thread depth 10 | 5 per combination | Abdel only | `data/E5_cores_large/` |
 
 **Main observations so far (Abdel's machine, 1M elements):**
 

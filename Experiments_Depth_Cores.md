@@ -37,10 +37,11 @@ make -B -C src
 bash scripts/run_benchmarking.sh
 ```
 
-**3.** Rename the new result file so you know which depth it is (example for depth 0):
+**3.** Move and rename the new result file so you know which depth it is (example for depth 0):
 
 ```bash
-mv data/<your-machine>_<today>/measurements_<time>.txt data/<your-machine>_<today>/depth_0.txt
+mkdir -p data/E3_thread_depth/<your-name>
+mv data/<your-machine>_<today>/measurements_<time>.txt data/E3_thread_depth/<your-name>/<today>_depth00_r01.txt
 ```
 
 Checklist:
@@ -77,14 +78,14 @@ nproc
 ```
 
 **3.** Run the benchmark with 1 CPU, then 2, then 4, then 8. Skip the ones bigger than the
-`nproc` number. Rename the file after **each** run, as in Experiment 1.
+`nproc` number. Move the file to `data/E4_cores/<your-name>/` after **each** run, as in Experiment 1.
 
 | CPUs | Command | Rename the file to |
 |---:|---|---|
-| 1 | `taskset -c 0 bash scripts/run_benchmarking.sh` | `cores_1.txt` |
-| 2 | `taskset -c 0-1 bash scripts/run_benchmarking.sh` | `cores_2.txt` |
-| 4 | `taskset -c 0-3 bash scripts/run_benchmarking.sh` | `cores_4.txt` |
-| 8 | `taskset -c 0-7 bash scripts/run_benchmarking.sh` | `cores_8.txt` |
+| 1 | `taskset -c 0 bash scripts/run_benchmarking.sh` | `<today>_cores1_r01.txt` |
+| 2 | `taskset -c 0-1 bash scripts/run_benchmarking.sh` | `<today>_cores2_r01.txt` |
+| 4 | `taskset -c 0-3 bash scripts/run_benchmarking.sh` | `<today>_cores4_r01.txt` |
+| 8 | `taskset -c 0-7 bash scripts/run_benchmarking.sh` | `<today>_cores8_r01.txt` |
 
 `taskset -c 0-3` means "only use CPUs number 0, 1, 2 and 3".
 
@@ -92,10 +93,10 @@ nproc
 
 ## Convert the results to CSV
 
-For **each** `.txt` file you created, use the project's extractor (example for `depth_0`):
+For **each** `.txt` file you created, use the project's extractor (example for depth 0):
 
 ```bash
-perl scripts/csv_quicksort_extractor.pl < data/<your-machine>_<today>/depth_0.txt > data/<your-machine>_<today>/depth_0.csv
+perl scripts/csv_quicksort_extractor.pl < data/E3_thread_depth/<your-name>/<today>_depth00_r01.txt > data/E3_thread_depth/<your-name>/<today>_depth00_r01.csv
 ```
 
 Each CSV has the columns `Size, Type, Time` (same format as our previous experiments).
